@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>教師大乱闘</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- タイトル / キャラ選択 -->
+    <section id="screen-title" class="screen active">
+      <div class="title-wrap">
+        <h1 class="game-title">教師大乱闘</h1>
+        <p class="subtitle">TEACHER BRAWL</p>
+
+        <p class="pick-label">あなたの先生</p>
+        <div class="char-select" id="charSelectMe">
+          <button class="char-card" data-char="ishii">
+            <canvas class="char-thumb" width="80" height="110" data-char="ishii"></canvas>
+            <span class="char-name">石井先生</span>
+            <span class="char-sub">数学 / ひげ・恰幅</span>
+          </button>
+          <button class="char-card" data-char="ooi">
+            <canvas class="char-thumb" width="80" height="110" data-char="ooi"></canvas>
+            <span class="char-name">大井先生</span>
+            <span class="char-sub">国語 / 眼鏡・短髪</span>
+          </button>
+          <button class="char-card" data-char="fujitani">
+            <canvas class="char-thumb" width="80" height="110" data-char="fujitani"></canvas>
+            <span class="char-name">藤谷先生</span>
+            <span class="char-sub">社会 / 細身・木刀</span>
+          </button>
+        </div>
+
+        <p class="pick-label">対戦相手(CPU)</p>
+        <div class="char-select small" id="charSelectFoe">
+          <button class="char-card mini" data-char="random">
+            <div class="rand-thumb">?</div>
+            <span class="char-name">おまかせ</span>
+          </button>
+          <button class="char-card mini" data-char="ishii">
+            <canvas class="char-thumb small" width="56" height="78" data-char="ishii"></canvas>
+            <span class="char-name">石井</span>
+          </button>
+          <button class="char-card mini" data-char="ooi">
+            <canvas class="char-thumb small" width="56" height="78" data-char="ooi"></canvas>
+            <span class="char-name">大井</span>
+          </button>
+          <button class="char-card mini" data-char="fujitani">
+            <canvas class="char-thumb small" width="56" height="78" data-char="fujitani"></canvas>
+            <span class="char-name">藤谷</span>
+          </button>
+        </div>
+
+        <p class="pick-label">強さ</p>
+        <div class="diff-select" id="diffSelect">
+          <button class="diff-btn" data-diff="easy">よわい</button>
+          <button class="diff-btn" data-diff="normal">ふつう</button>
+          <button class="diff-btn" data-diff="hard">つよい</button>
+        </div>
+
+        <div class="menu-buttons">
+          <button id="btnFight" class="btn btn-primary">たたかう！</button>
+        </div>
+        <p class="hint">※ スマホは横向きで遊んでな</p>
+      </div>
+    </section>
+
+    <!-- ゲーム画面 -->
+    <section id="screen-game" class="screen">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- HUD -->
+      <div id="hud">
+        <div class="hp-block left">
+          <span class="hp-name" id="hpName0">-</span>
+          <div class="hp-bar"><div class="hp-fill" id="hpFill0"></div></div>
+        </div>
+        <div id="centerMsg"></div>
+        <div class="hp-block right">
+          <span class="hp-name" id="hpName1">-</span>
+          <div class="hp-bar"><div class="hp-fill right" id="hpFill1"></div></div>
+        </div>
+      </div>
+
+      <!-- タッチ操作 -->
+      <div id="controls">
+        <div class="pad-left">
+          <button class="tbtn move" id="btnLeft" aria-label="左">◀</button>
+          <button class="tbtn move" id="btnRight" aria-label="右">▶</button>
+        </div>
+        <div class="pad-right">
+          <button class="tbtn attack" id="btnAttack" aria-label="攻撃">攻撃</button>
+          <button class="tbtn jump" id="btnJump" aria-label="ジャンプ">跳</button>
+        </div>
+      </div>
+
+      <!-- KO / リザルト -->
+      <div id="resultOverlay" class="overlay hidden">
+        <div class="result-box">
+          <p class="ko-text">K.O.</p>
+          <p class="win-text" id="winText">-</p>
+          <button id="btnRematch" class="btn btn-primary">もう一戦</button>
+          <button id="btnToTitle" class="btn btn-ghost">タイトルへ</button>
+        </div>
+      </div>
+
+      <!-- 回転をうながす -->
+      <div id="rotateHint" class="rotate-hint hidden">
+        <div>📱↻</div>
+        <p>スマホを横向きにしてな</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
