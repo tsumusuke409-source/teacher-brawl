@@ -1,4 +1,10 @@
-* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;   /* 長押しの拡大鏡・コールアウトを無効化 */
+  user-select: none;
+  -webkit-user-select: none;
+}
 
 :root {
   --bg: #1a1526;
@@ -16,9 +22,11 @@ html, body {
   color: var(--text);
   font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
   overflow: hidden;
+  overscroll-behavior: none;   /* 引っ張り更新・バウンスを無効化 */
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  -webkit-touch-callout: none;
+  touch-action: none;          /* ブラウザのタッチ操作(ズーム/スクロール)を無効化 */
 }
 
 #app { position: fixed; inset: 0; }
@@ -33,6 +41,8 @@ html, body {
   background:
     radial-gradient(circle at 50% 20%, #3a2f52 0%, var(--bg) 70%);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;   /* タイトルは縦スクロールだけ許可(ピンチ/ダブルタップズームは不可) */
 }
 .title-wrap { text-align: center; padding: 20px; max-width: 720px; width: 100%; }
 .game-title {

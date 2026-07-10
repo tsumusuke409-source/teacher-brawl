@@ -31,6 +31,33 @@
     screens[name].classList.add('active');
   }
 
+  // ===== スマホのズーム/拡大鏡を無効化(iOS Safari / Android Chrome 両対応) =====
+  (function preventZoom() {
+    // iOS Safari のピンチズーム(gesture系イベント)
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach((ev) => {
+      document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    });
+    // 2本指ピンチ、およびゲーム中の1本指スワイプを無効化(タイトルの縦スクロールは残す)
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 1 || screens.game.classList.contains('active')) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+    // ダブルタップズーム防止(300ms以内の2度目のタップ。ボタン操作は邪魔しない)
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300 && !e.target.closest('button, input')) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
+    // 操作ボタンは touchstart でデフォルト動作(選択・ズーム・コールアウト)を止める
+    document.querySelectorAll('.tbtn').forEach((el) => {
+      el.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+    });
+  })();
+
   // ===== 選択状態 =====
   let myChar = 'ishii';
   let foeChar = 'random';
